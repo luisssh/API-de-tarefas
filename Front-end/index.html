@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarefas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Minhas Tarefas</h1>
+  </header>
+
+  <main class="container">
+
+    <section class="form-section">
+      <h2>Adicionar Tarefa</h2>
+      <form id="form-tarefa">
+        <input type="text" id="titulo" placeholder="Título da tarefa" required>
+        <textarea id="descricao" placeholder="Descrição (opcional)"></textarea>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+
+    <section class="lista-section">
+      <h2>Lista de Tarefas</h2>
+      <table id="lista-tarefas">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Descrição</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Desenvolvido por Luís Henrique Lopes de Souza</p>
+    <div class="contatos">
+      <a href="https://www.linkedin.com/in/luís-henriquelds" target="_blank">LinkedIn</a>
+      <a href="https://github.com/luisssh" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('form-tarefa');
+    const tabela = document.getElementById('lista-tarefas').querySelector('tbody');
+
+    async function carregarTarefas() {
+      const res = await fetch('http://localhost:5044/api/tarefas');
+      const tarefas = await res.json();
+      tabela.innerHTML = '';
+      tarefas.forEach((t, i) => {
+        const tr = document.createElement('tr');
+        tr.className = t.concluida ? 'status-concluida' : 'status-pendente';
+        tr.innerHTML = `
+          <td>${i+1}</td>
+          <td>${t.titulo}</td>
+          <td>${t.descricao}</td>
+          <td>${t.concluida ? 'Concluída' : 'Pendente'}</td>
+          <td class="acoes">
+            <button class="editar" onclick="editarTarefa(${t.id})">Editar</button>
+            <button class="excluir" onclick="excluirTarefa(${t.id})">Excluir</button>
+            <button class="toggle" onclick="toggleConcluida(${t.id})">
+              ${t.concluida ? 'Marcar Pendente' : 'Marcar Concluída'}
+            </button>
+          </td>
+        `;
+        tabela.appendChild(tr);
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const tarefa = {
+        titulo: document.getElementById('titulo').value,
+        descricao: document.getElementById('descricao').value,
+        concluida: false
+      };
+      await fetch('http://localhost:5044/api/tarefas', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(tarefa)
+      });
+      form.reset();
+      carregarTarefas();
+    });
+
+    async function toggleConcluida(id) {
+      const res = await fetch(`http://localhost:5044/api/tarefas/${id}`);
+      const tarefa = await res.json();
+      tarefa.concluida = !tarefa.concluida;
+      await fetch(`http://localhost:5044/api/tarefas/${id}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(tarefa)
+      });
+      carregarTarefas();
+    }
+
+    async function excluirTarefa(id) {
+      if(confirm('Deseja realmente excluir esta tarefa?')){
+        await fetch(`http://localhost:5044/api/tarefas/${id}`, { method: 'DELETE' });
+        carregarTarefas();
+      }
+    }
+
+    function editarTarefa(id) {
+      const titulo = prompt("Novo título:");
+      const descricao = prompt("Nova descrição:");
+      if(titulo !== null){
+        fetch(`http://localhost:5044/api/tarefas/${id}`)
+          .then(res => res.json())
+          .then(async tarefa => {
+            tarefa.titulo = titulo;
+            tarefa.descricao = descricao || '';
+            await fetch(`http://localhost:5044/api/tarefas/${id}`, {
+              method: 'PUT',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify(tarefa)
+            });
+            carregarTarefas();
+          });
+      }
+    }
+
+    carregarTarefas();
+  </script>
+
+</body>
+</html>

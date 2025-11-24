@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fff;
+  color: #000;
+}
+
+header {
+  background-color: #000;
+  color: #fff;
+  text-align: center;
+  padding: 20px 0;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.container {
+  flex: 1 0 auto;
+  max-width: 1000px;
+  width: 95%;
+  margin: 20px auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  background-color: #fff;
+}
+
+input, textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  font-size: 16px;
+}
+
+input:focus, textarea:focus {
+  border-color: #000;
+  outline: none;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #000;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #333;
+}
+
+.lista-section {
+  margin-top: 20px;
+  margin-bottom: 80px; 
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.acoes button {
+  padding: 4px 8px;
+  font-size: 12px;
+  margin-right: 4px;
+  border-radius: 4px;
+}
+
+button.editar { background-color: #007bff; color: #fff; }
+button.excluir { background-color: #dc3545; color: #fff; }
+button.toggle { background-color: #28a745; color: #fff; }
+
+button.editar:hover { background-color: #0056b3; }
+button.excluir:hover { background-color: #a71d2a; }
+button.toggle:hover { background-color: #1e7e34; }
+
+tr.status-concluida td {
+  background-color: #d4edda;
+}
+
+tr.status-pendente td {
+  background-color: #fff3cd;
+}
+
+tbody tr:hover td {
+  filter: brightness(0.93);
+}
+
+footer {
+  flex-shrink: 0;
+  text-align: center;
+  padding: 15px 0;
+  background-color: #000;
+  color: #fff;
+}
+
+footer .contatos a {
+  margin: 0 10px;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+footer .contatos a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background-color: #fff;
+  transition: width 0.3s;
+}
+
+footer .contatos a:hover::after {
+  width: 100%;
+}
